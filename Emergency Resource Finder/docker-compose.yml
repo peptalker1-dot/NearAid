@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64
+    environment: {POSTGRES_DB: erf, POSTGRES_USER: erf, POSTGRES_PASSWORD: "${DB_PASSWORD:-local-only}"}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD","pg_isready","-h","127.0.0.1","-U","erf","-d","erf"], interval: 3s, retries: 40}
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8080:8080"]
+    environment: {SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/erf", SPRING_DATASOURCE_USERNAME: erf, SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD:-local-only}"}
+    depends_on: {db: {condition: service_healthy}}
+volumes: {data: {}}

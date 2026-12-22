@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap");
+@import "tailwindcss";
+@theme { --font-sans: "Instrument Sans", system-ui, sans-serif; --font-display: "Bricolage Grotesque", system-ui, sans-serif; }
+html { color-scheme: dark; } body { background: #000; color: #f5f5f5; }
+.stage { --r: 270px; perspective: 1100px; }
+.ring { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.panel { position: absolute; width: 210px; height: 270px; margin: -135px 0 0 -105px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px; border-radius: 110px 110px 18px 18px; border: 1px solid color-mix(in srgb, var(--p) 70%, transparent); background: linear-gradient(160deg, rgb(255 255 255 / .12), rgb(0 0 0 / .85) 45%, color-mix(in srgb, var(--p) 30%, #000)); transition: opacity .5s; }
+.panel[aria-pressed="true"] { box-shadow: 0 0 60px -8px var(--p); }
+.floor { position: absolute; left: 10%; right: 10%; bottom: 2%; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); }
+@media (max-width: 640px) { .stage { --r: 180px; } .panel { width: 150px; height: 210px; margin: -105px 0 0 -75px; padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ring { transition: none; } }
